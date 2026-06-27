@@ -24,31 +24,35 @@ export default function Header() {
   return (
     <header style={{
       position: 'fixed', top: 0, right: 0, left: 0, zIndex: 100,
-      borderBottom: scrolled ? '1px solid #2A2A2A' : '1px solid transparent',
-      background: scrolled ? 'rgba(10,10,10,0.97)' : 'transparent',
-      backdropFilter: scrolled ? 'blur(20px)' : 'none',
+      borderBottom: scrolled ? '1px solid #DDE2EC' : '1px solid rgba(221,226,236,0.5)',
+      background: scrolled ? 'rgba(255,255,255,0.97)' : 'rgba(255,255,255,0.92)',
+      backdropFilter: 'blur(20px)',
       transition: 'all 0.25s ease',
+      boxShadow: scrolled ? '0 2px 12px rgba(13,34,64,0.06)' : 'none',
     }}>
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64 }}>
+      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 68 }}>
         {/* Logo */}
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{
-            width: 28, height: 28,
-            background: 'var(--accent)',
-            borderRadius: 4,
+            width: 32, height: 32,
+            background: 'var(--navy)',
+            borderRadius: 6,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
+            flexShrink: 0,
           }}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M2 12 L6 6 L10 9 L14 3" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              {/* Chart-up icon — trust & growth */}
+              <path d="M2 13 L6 8 L10 10.5 L16 4" stroke="#B8962E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <circle cx="16" cy="4" r="1.5" fill="#B8962E"/>
             </svg>
           </span>
-          <span style={{ fontFamily: 'var(--mono)', fontSize: 18, fontWeight: 400, color: 'var(--text)', letterSpacing: '0.05em' }}>
+          <span style={{ fontSize: 20, fontWeight: 700, color: 'var(--navy)', letterSpacing: '-0.01em' }}>
             نتمم
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hdr-nav" style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
+        <nav className="hdr-nav" style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
           {navLinks.map(l => (
             <a key={l.href} href={l.href} style={{ fontSize: 14, color: 'var(--text-secondary)', fontWeight: 400 }}>
               {l.label}
@@ -64,7 +68,7 @@ export default function Header() {
           <button
             onClick={() => setOpen(!open)}
             className="hdr-mob-btn"
-            style={{ display: 'none', background: 'none', border: 'none', color: 'var(--text)', padding: 4 }}
+            style={{ display: 'none', background: 'none', border: 'none', color: 'var(--navy)', padding: 4 }}
             aria-label="القائمة"
           >
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -79,11 +83,11 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {open && (
-        <div style={{ background: '#111', borderTop: '1px solid #222', padding: '16px 24px 24px' }}>
+        <div style={{ background: '#FFFFFF', borderTop: '1px solid #DDE2EC', padding: '16px 24px 24px', boxShadow: '0 8px 24px rgba(13,34,64,0.08)' }}>
           {navLinks.map(l => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} style={{
               display: 'block', padding: '12px 0', fontSize: 15,
-              color: 'var(--text-secondary)', borderBottom: '1px solid #1a1a1a',
+              color: 'var(--text-secondary)', borderBottom: '1px solid #EEF1F6',
             }}>{l.label}</a>
           ))}
           <a href={WA} className="btn-primary" style={{ marginTop: 16, width: '100%', justifyContent: 'center' }}>

@@ -1,27 +1,57 @@
-/* نتمم — Corporate Fintech Dark
-   Design: Bloomberg-inspired, dark background, single accent color
-   Colors: #0A0A0A bg, #00C896 accent (financial green), #F5F5F5 text
-   Fonts: IBM Plex Sans Arabic (body), Space Mono (numbers/code)
+/* نتمم — Premium Banking Light
+   Design: Global Private Bank aesthetic — HSBC / Goldman Sachs / JPMorgan inspired
+   Colors: Pure white bg, Navy #0D2240 primary, Gold #B8962E accent, soft grays
+   Fonts: IBM Plex Sans Arabic (body) — professional, no-nonsense
 */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #0A0A0A;
-  --bg-2: #111111;
-  --surface: #161616;
-  --surface-2: #1E1E1E;
-  --border: #2A2A2A;
-  --accent: #00C896;
-  --accent-dim: rgba(0, 200, 150, 0.12);
-  --accent-dim-2: rgba(0, 200, 150, 0.06);
-  --text: #F0F0F0;
-  --text-secondary: #888888;
-  --text-muted: #555555;
-  --mono: 'Space Mono', monospace;
+  /* Backgrounds */
+  --bg: #FFFFFF;
+  --bg-2: #F7F8FA;
+  --bg-3: #EEF1F6;
+
+  /* Surfaces */
+  --surface: #FFFFFF;
+  --surface-2: #F7F8FA;
+
+  /* Borders */
+  --border: #DDE2EC;
+  --border-light: #EEF1F6;
+
+  /* Navy — primary brand color (trust, authority) */
+  --navy: #0D2240;
+  --navy-mid: #1A3A6B;
+  --navy-light: #2A5298;
+  --navy-dim: rgba(13, 34, 64, 0.06);
+  --navy-dim-2: rgba(13, 34, 64, 0.03);
+
+  /* Gold — prestige accent */
+  --gold: #B8962E;
+  --gold-light: #D4AF4A;
+  --gold-dim: rgba(184, 150, 46, 0.10);
+
+  /* Text */
+  --text: #0D1B2A;
+  --text-secondary: #4A5568;
+  --text-muted: #8A96A8;
+
+  /* Semantic */
+  --accent: var(--navy-mid);
+  --accent-dim: var(--navy-dim);
+  --accent-dim-2: var(--navy-dim-2);
+
   --sans: 'IBM Plex Sans Arabic', sans-serif;
   --radius: 4px;
   --radius-lg: 8px;
+
+  /* Shadows — subtle banking-grade depth */
+  --shadow-sm: 0 1px 3px rgba(13,34,64,0.06), 0 1px 2px rgba(13,34,64,0.04);
+  --shadow-md: 0 4px 16px rgba(13,34,64,0.08), 0 2px 6px rgba(13,34,64,0.04);
+  --shadow-lg: 0 8px 32px rgba(13,34,64,0.10), 0 4px 12px rgba(13,34,64,0.06);
 }
 
 html { scroll-behavior: smooth; }
@@ -47,23 +77,28 @@ img { max-width: 100%; }
   padding: 0 24px;
 }
 
-/* Buttons */
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+
 .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 12px 28px;
-  background: var(--accent);
-  color: #000;
+  background: var(--navy);
+  color: #FFFFFF;
   font-family: var(--sans);
   font-weight: 600;
   font-size: 15px;
   border: none;
   border-radius: var(--radius);
-  transition: opacity 0.15s, transform 0.1s;
+  transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
   white-space: nowrap;
+  box-shadow: var(--shadow-sm);
 }
-.btn-primary:hover { opacity: 0.88; }
+.btn-primary:hover {
+  background: var(--navy-mid);
+  box-shadow: var(--shadow-md);
+}
 .btn-primary:active { transform: scale(0.97); }
 
 .btn-ghost {
@@ -72,81 +107,90 @@ img { max-width: 100%; }
   gap: 8px;
   padding: 11px 24px;
   background: transparent;
-  color: var(--text);
+  color: var(--navy);
   font-family: var(--sans);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 15px;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  transition: border-color 0.15s, color 0.15s;
+  transition: border-color 0.18s, background 0.18s;
 }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-ghost:hover {
+  border-color: var(--navy);
+  background: var(--navy-dim);
+}
 
-/* Section spacing */
+/* ── Section spacing ─────────────────────────────────────────────────────── */
 .section { padding: 96px 0; }
 .section-sm { padding: 64px 0; }
 
-/* Divider */
+/* ── Divider ─────────────────────────────────────────────────────────────── */
 .divider {
-  width: 40px;
-  height: 2px;
-  background: var(--accent);
+  width: 36px;
+  height: 3px;
+  background: var(--gold);
   margin-bottom: 16px;
+  border-radius: 2px;
 }
 
-/* Tag */
+/* ── Tag / Label ─────────────────────────────────────────────────────────── */
 .tag {
   display: inline-block;
   padding: 4px 12px;
-  background: var(--accent-dim);
-  color: var(--accent);
-  font-family: var(--mono);
+  background: var(--navy-dim);
+  color: var(--navy-mid);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   border-radius: 2px;
   margin-bottom: 16px;
 }
 
-/* Cards */
+/* ── Cards ───────────────────────────────────────────────────────────────── */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 28px;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-sm);
 }
-.card:hover { border-color: var(--accent); }
+.card:hover {
+  border-color: var(--navy-light);
+  box-shadow: var(--shadow-md);
+}
 
-/* Stats */
+/* ── Stats ───────────────────────────────────────────────────────────────── */
 .stat-num {
-  font-family: var(--mono);
   font-size: 36px;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--navy);
   line-height: 1;
 }
 
-/* Article card hover */
+/* ── Article card ────────────────────────────────────────────────────────── */
 .article-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 28px;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
   display: block;
+  box-shadow: var(--shadow-sm);
 }
 .article-card:hover {
-  border-color: var(--accent);
-  background: var(--surface-2);
+  border-color: var(--navy-light);
+  box-shadow: var(--shadow-md);
 }
 
-/* Back link */
+/* ── Back link ───────────────────────────────────────────────────────────── */
 .back-link { color: var(--text-muted); transition: color 0.15s; }
-.back-link:hover { color: var(--accent); }
+.back-link:hover { color: var(--navy); }
 
-/* FAQ */
+/* ── FAQ ─────────────────────────────────────────────────────────────────── */
 .faq-item {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-light);
 }
 .faq-btn {
   width: 100%;
@@ -161,8 +205,9 @@ img { max-width: 100%; }
   font-weight: 500;
   text-align: right;
   gap: 16px;
+  transition: color 0.15s;
 }
-.faq-btn:hover { color: var(--accent); }
+.faq-btn:hover { color: var(--navy-mid); }
 .faq-answer {
   padding-bottom: 20px;
   color: var(--text-secondary);
@@ -170,11 +215,11 @@ img { max-width: 100%; }
   line-height: 1.8;
 }
 
-/* Header */
+/* ── Header ──────────────────────────────────────────────────────────────── */
 .hdr-nav a { transition: color 0.15s; }
-.hdr-nav a:hover { color: var(--accent) !important; }
+.hdr-nav a:hover { color: var(--navy) !important; }
 
-/* Mobile */
+/* ── Mobile ──────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .hdr-nav { display: none !important; }
   .hdr-mob-btn { display: block !important; }
@@ -182,8 +227,8 @@ img { max-width: 100%; }
   .stat-num { font-size: 28px; }
 }
 
-/* Scrollbar */
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-track { background: var(--bg-2); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

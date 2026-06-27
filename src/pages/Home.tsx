@@ -36,7 +36,7 @@ const steps = [
 
 const stats = [
   { num: '+600', label: 'عميل راضٍ' },
-  { num: '4.8', label: 'تقييم Google' },
+  { num: '4.8★', label: 'تقييم Google' },
   { num: '<1hr', label: 'وقت التحويل' },
   { num: '24/7', label: 'دعم واتساب' },
 ]
@@ -87,28 +87,45 @@ export default function Home() {
     <>
       <Header />
 
-      {/* Hero */}
+      {/* Hero — clean white with subtle navy gradient */}
       <section style={{
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
-        paddingTop: 80,
-        background: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,200,150,0.06) 0%, transparent 60%)',
+        paddingTop: 68,
+        background: 'linear-gradient(160deg, #F7F8FA 0%, #FFFFFF 50%, #EEF1F6 100%)',
         borderBottom: '1px solid var(--border)',
+        position: 'relative',
+        overflow: 'hidden',
       }}>
-        <div className="container">
+        {/* Subtle geometric accent — top-left decorative element */}
+        <div style={{
+          position: 'absolute', top: 0, left: 0,
+          width: 400, height: 400,
+          background: 'radial-gradient(circle, rgba(13,34,64,0.04) 0%, transparent 70%)',
+          pointerEvents: 'none',
+        }} />
+        {/* Gold accent line — right side */}
+        <div style={{
+          position: 'absolute', top: '20%', left: 0,
+          width: 4, height: 120,
+          background: 'linear-gradient(to bottom, transparent, var(--gold), transparent)',
+          borderRadius: 2,
+        }} />
+
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <div style={{ maxWidth: 680 }}>
             <div className="tag">سيولة فورية — تابي · تمارا · مدفوع</div>
             <h1 style={{
-              fontSize: 'clamp(36px, 6vw, 64px)',
+              fontSize: 'clamp(36px, 6vw, 62px)',
               fontWeight: 700,
               lineHeight: 1.2,
-              color: 'var(--text)',
+              color: 'var(--navy)',
               marginBottom: 24,
               letterSpacing: '-0.02em',
             }}>
               حوّل رصيدك إلى{' '}
-              <span style={{ color: 'var(--accent)' }}>كاش فوري</span>
+              <span style={{ color: 'var(--gold)', position: 'relative' }}>كاش فوري</span>
               {' '}خلال ساعة
             </h1>
             <p style={{ fontSize: 18, color: 'var(--text-secondary)', marginBottom: 40, lineHeight: 1.8, maxWidth: 520 }}>
@@ -126,12 +143,24 @@ export default function Home() {
               </a>
             </div>
 
-            {/* Mini stats */}
-            <div style={{ display: 'flex', gap: 32, marginTop: 48, flexWrap: 'wrap' }}>
-              {stats.map(s => (
-                <div key={s.num}>
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 22, color: 'var(--accent)', fontWeight: 400 }}>{s.num}</div>
-                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{s.label}</div>
+            {/* Stats bar */}
+            <div style={{
+              display: 'flex', gap: 0, marginTop: 56, flexWrap: 'wrap',
+              background: 'var(--bg-2)',
+              border: '1px solid var(--border)',
+              borderRadius: 8,
+              overflow: 'hidden',
+              maxWidth: 520,
+            }}>
+              {stats.map((s, i) => (
+                <div key={s.num} style={{
+                  flex: '1 1 100px',
+                  padding: '16px 20px',
+                  borderLeft: i > 0 ? '1px solid var(--border)' : 'none',
+                  textAlign: 'center',
+                }}>
+                  <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--navy)', lineHeight: 1 }}>{s.num}</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -140,26 +169,32 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <section id="services" className="section" style={{ borderBottom: '1px solid var(--border)' }}>
+      <section id="services" className="section" style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div className="divider" />
           <div className="tag">الخدمات</div>
-          <h2 style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 700, marginBottom: 48, color: 'var(--text)' }}>
+          <h2 style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 700, marginBottom: 48, color: 'var(--navy)' }}>
             ثلاث خدمات، سيولة واحدة
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
             {services.map(s => (
               <div key={s.id} className="card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
-                  <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--text-muted)' }}>{s.id}</span>
-                  <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent)', background: 'var(--accent-dim)', padding: '3px 8px', borderRadius: 2 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 }}>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)' }}>{s.id}</span>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--navy-mid)', background: 'var(--navy-dim)', padding: '4px 10px', borderRadius: 3, letterSpacing: '0.05em' }}>
                     {s.time}
                   </span>
                 </div>
-                <h3 style={{ fontSize: 20, fontWeight: 600, color: 'var(--text)', marginBottom: 10 }}>{s.name}</h3>
+                <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--navy)', marginBottom: 10 }}>{s.name}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7 }}>{s.desc}</p>
-                <a href={WA} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 20, fontSize: 13, color: 'var(--accent)', fontFamily: 'var(--mono)' }}>
-                  اطلب الآن →
+                <a href={WA} style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  marginTop: 24, fontSize: 13, fontWeight: 600,
+                  color: 'var(--navy-mid)',
+                  borderBottom: '1px solid var(--navy-mid)',
+                  paddingBottom: 2,
+                }}>
+                  اطلب الآن ←
                 </a>
               </div>
             ))}
@@ -172,22 +207,24 @@ export default function Home() {
         <div className="container">
           <div className="divider" />
           <div className="tag">الآلية</div>
-          <h2 style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 700, marginBottom: 48, color: 'var(--text)' }}>
+          <h2 style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 700, marginBottom: 56, color: 'var(--navy)' }}>
             3 خطوات فقط
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 32 }}>
-            {steps.map((s, i) => (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 40 }}>
+            {steps.map((s) => (
               <div key={s.n} style={{ position: 'relative' }}>
-                {i < steps.length - 1 && (
-                  <div style={{
-                    position: 'absolute', top: 20, left: '-16px',
-                    width: 1, height: 'calc(100% + 32px)',
-                    background: 'var(--border)',
-                    display: 'none',
-                  }} />
-                )}
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 32, color: 'var(--accent)', opacity: 0.4, marginBottom: 12 }}>{s.n}</div>
-                <h3 style={{ fontSize: 18, fontWeight: 600, color: 'var(--text)', marginBottom: 8 }}>{s.title}</h3>
+                {/* Step number circle */}
+                <div style={{
+                  width: 48, height: 48,
+                  background: 'var(--navy)',
+                  borderRadius: '50%',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: 20,
+                  boxShadow: '0 4px 12px rgba(13,34,64,0.15)',
+                }}>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--gold)' }}>{s.n}</span>
+                </div>
+                <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--navy)', marginBottom: 10 }}>{s.title}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7 }}>{s.desc}</p>
               </div>
             ))}
@@ -196,22 +233,37 @@ export default function Home() {
       </section>
 
       {/* Trust */}
-      <section id="trust" className="section" style={{ borderBottom: '1px solid var(--border)' }}>
+      <section id="trust" className="section" style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div className="divider" />
           <div className="tag">لماذا نتمم</div>
-          <h2 style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 700, marginBottom: 48, color: 'var(--text)' }}>
+          <h2 style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 700, marginBottom: 48, color: 'var(--navy)' }}>
             ثقة مبنية على النتائج
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20 }}>
             {trust.map(t => (
-              <div key={t.title} style={{ padding: '24px', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
-                <div style={{ width: 32, height: 32, background: 'var(--accent-dim)', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+              <div key={t.title} style={{
+                padding: '28px',
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
+                borderRadius: 'var(--radius-lg)',
+                boxShadow: 'var(--shadow-sm)',
+                transition: 'box-shadow 0.2s, border-color 0.2s',
+              }}>
+                {/* Gold checkmark */}
+                <div style={{
+                  width: 36, height: 36,
+                  background: 'var(--gold-dim)',
+                  borderRadius: 6,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: 16,
+                  border: '1px solid rgba(184,150,46,0.2)',
+                }}>
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M3 8l3.5 3.5L13 4" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M3 8l3.5 3.5L13 4" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <h3 style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 8 }}>{t.title}</h3>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--navy)', marginBottom: 8 }}>{t.title}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7 }}>{t.desc}</p>
               </div>
             ))}
@@ -225,19 +277,19 @@ export default function Home() {
           <div className="divider" />
           <div className="tag">المقالات</div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 40, flexWrap: 'wrap', gap: 16 }}>
-            <h2 style={{ fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700, color: 'var(--text)' }}>
+            <h2 style={{ fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700, color: 'var(--navy)' }}>
               دليل السيولة الشامل
             </h2>
-            <Link to="/articles" style={{ fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--accent)' }}>
-              جميع المقالات →
+            <Link to="/articles" style={{ fontSize: 13, fontWeight: 600, color: 'var(--navy-mid)', borderBottom: '1px solid var(--navy-mid)', paddingBottom: 1 }}>
+              جميع المقالات ←
             </Link>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
             {articles.map(a => (
               <Link key={a.slug} to={`/articles/${a.slug}`} className="article-card">
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--text-muted)', marginBottom: 12 }}>{a.date}</div>
-                <h3 style={{ fontSize: 16, fontWeight: 500, color: 'var(--text)', lineHeight: 1.5, marginBottom: 16 }}>{a.title}</h3>
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)' }}>اقرأ المقال →</span>
+                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 12, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{a.date}</div>
+                <h3 style={{ fontSize: 16, fontWeight: 600, color: 'var(--navy)', lineHeight: 1.5, marginBottom: 16 }}>{a.title}</h3>
+                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--navy-mid)', borderBottom: '1px solid var(--navy-mid)', paddingBottom: 1 }}>اقرأ المقال ←</span>
               </Link>
             ))}
           </div>
@@ -245,11 +297,11 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="section" style={{ borderBottom: '1px solid var(--border)' }}>
+      <section id="faq" className="section" style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
         <div className="container" style={{ maxWidth: 720 }}>
           <div className="divider" />
           <div className="tag">الأسئلة الشائعة</div>
-          <h2 style={{ fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700, marginBottom: 40, color: 'var(--text)' }}>
+          <h2 style={{ fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700, marginBottom: 40, color: 'var(--navy)' }}>
             أسئلة يسألها عملاؤنا
           </h2>
           <div>
@@ -258,19 +310,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-sm" style={{ background: 'var(--accent-dim-2)', borderBottom: '1px solid var(--border)' }}>
+      {/* CTA — Navy background for contrast */}
+      <section className="section-sm" style={{ background: 'var(--navy)' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)', letterSpacing: '0.1em', marginBottom: 16 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 16 }}>
             ابدأ الآن
           </div>
-          <h2 style={{ fontSize: 'clamp(24px, 4vw, 40px)', fontWeight: 700, color: 'var(--text)', marginBottom: 16 }}>
+          <h2 style={{ fontSize: 'clamp(24px, 4vw, 40px)', fontWeight: 700, color: '#FFFFFF', marginBottom: 16 }}>
             جاهز تحصل على سيولتك؟
           </h2>
-          <p style={{ fontSize: 16, color: 'var(--text-secondary)', marginBottom: 32 }}>
+          <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.65)', marginBottom: 36 }}>
             تواصل معنا الآن عبر واتساب. الرد فوري، التحويل خلال ساعة.
           </p>
-          <a href={WA} className="btn-primary" style={{ fontSize: 16, padding: '14px 40px' }}>
+          <a href={WA} style={{
+            display: 'inline-flex', alignItems: 'center', gap: 10,
+            padding: '14px 40px', fontSize: 16, fontWeight: 600,
+            background: 'var(--gold)', color: '#FFFFFF',
+            borderRadius: 4, border: 'none',
+            boxShadow: '0 4px 16px rgba(184,150,46,0.3)',
+            transition: 'background 0.18s, box-shadow 0.18s',
+            textDecoration: 'none',
+          }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
             تواصل عبر واتساب
           </a>
         </div>

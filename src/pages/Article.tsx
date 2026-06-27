@@ -253,7 +253,7 @@ export default function Article() {
         <Header />
         <main style={{ paddingTop: 80, minHeight: '60vh', display: 'flex', alignItems: 'center' }}>
           <div className="container" style={{ textAlign: 'center' }}>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 48, color: 'var(--text-muted)', marginBottom: 16 }}>404</div>
+            <div style={{ fontSize: 48, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 16 }}>404</div>
             <p style={{ color: 'var(--text-secondary)', marginBottom: 24 }}>المقال غير موجود</p>
             <Link to="/articles" className="btn-primary">العودة للمقالات</Link>
           </div>
@@ -271,14 +271,14 @@ export default function Article() {
           {/* Header */}
           <div style={{ background: 'var(--bg-2)', borderBottom: '1px solid var(--border)', padding: '64px 0 48px' }}>
             <div className="container" style={{ maxWidth: 760 }}>
-              <Link to="/articles" className="back-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontFamily: 'var(--mono)', marginBottom: 24 }}>
+              <Link to="/articles" className="back-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 500, marginBottom: 24 }}>
                 ← المقالات
               </Link>
               <div style={{ display: 'flex', gap: 16, marginBottom: 16 }}>
                 <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--text-muted)' }}>{article.date}</span>
                 <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--text-muted)' }}>{article.readTime}</span>
               </div>
-              <h1 style={{ fontSize: 'clamp(24px, 4vw, 40px)', fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 }}>
+              <h1 style={{ fontSize: 'clamp(24px, 4vw, 40px)', fontWeight: 700, color: 'var(--navy)', lineHeight: 1.3 }}>
                 {article.title}
               </h1>
             </div>
@@ -295,15 +295,15 @@ export default function Article() {
             <div style={{
               marginTop: 48,
               padding: 32,
-              background: 'var(--accent-dim)',
-              border: '1px solid rgba(0,200,150,0.2)',
+              background: 'var(--navy)',
+              border: 'none',
               borderRadius: 'var(--radius-lg)',
               textAlign: 'center',
             }}>
-              <h3 style={{ fontSize: 20, fontWeight: 600, color: 'var(--text)', marginBottom: 8 }}>
+              <h3 style={{ fontSize: 20, fontWeight: 700, color: '#FFFFFF', marginBottom: 8 }}>
                 جاهز تحصل على سيولتك؟
               </h3>
-              <p style={{ fontSize: 14, color: 'var(--text-secondary)', marginBottom: 20 }}>
+              <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.65)', marginBottom: 20 }}>
                 تواصل معنا الآن عبر واتساب. الرد فوري والتحويل خلال ساعة.
               </p>
               <a href={WA} className="btn-primary">

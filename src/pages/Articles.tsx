@@ -17,7 +17,7 @@ export default function Articles() {
         <section className="section">
           <div className="container">
             <div className="tag">المقالات</div>
-            <h1 style={{ fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: 700, color: 'var(--text)', marginBottom: 12 }}>
+            <h1 style={{ fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: 700, color: 'var(--navy)', marginBottom: 12 }}>
               دليل السيولة الشامل
             </h1>
             <p style={{ fontSize: 16, color: 'var(--text-secondary)', marginBottom: 48 }}>
@@ -30,9 +30,9 @@ export default function Articles() {
                     <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--text-muted)' }}>{a.date}</span>
                     <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--text-muted)' }}>{a.readTime}</span>
                   </div>
-                  <h2 style={{ fontSize: 17, fontWeight: 600, color: 'var(--text)', lineHeight: 1.5, marginBottom: 10 }}>{a.title}</h2>
+                  <h2 style={{ fontSize: 17, fontWeight: 600, color: 'var(--navy)', lineHeight: 1.5, marginBottom: 10 }}>{a.title}</h2>
                   <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 16 }}>{a.excerpt}</p>
-                  <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)' }}>اقرأ المقال →</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--navy-mid)', borderBottom: '1px solid var(--navy-mid)', paddingBottom: 1 }}>اقرأ المقال ←</span>
                 </Link>
               ))}
             </div>
